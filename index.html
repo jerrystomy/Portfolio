@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitin V | Data Intelligence Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Global Styles -->
+  <style>
+    :root {
+      --bg-color: #050505;
+      --text-color: #ffffff;
+      --primary: #00f3ff;
+      --secondary: #bc13fe;
+      --accent: #ff0055;
+      --glass: rgba(10, 10, 15, 0.7);
+      --glass-border: rgba(0, 243, 255, 0.3);
+      --terminal-bg: rgba(0, 20, 0, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      perspective: 1000px;
+      cursor: default;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* BLAST EFFECTS */
+    .section-title {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      position: relative;
+      z-index: 10;
+      font-family: 'Space Mono', monospace;
+      transition: all 0.3s;
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+    }
+
+    .section-title:hover {
+      text-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary);
+      transform: scale(1.05);
+      letter-spacing: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--primary);
+      margin: 15px auto 0;
+      transition: width 0.3s;
+    }
+
+    .section-title:hover::after {
+      width: 250px;
+      box-shadow: 0 0 20px var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: rgba(0, 243, 255, 0.1);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+      font-size: 0.9rem;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.8), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: #000;
+      box-shadow: 0 0 40px var(--primary), 0 0 80px var(--primary);
+      transform: scale(1.1) rotate(-1deg);
+    }
+
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      padding: 2.5rem;
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      width: 20px;
+      height: 20px;
+      border-top: 2px solid var(--primary);
+      border-left: 2px solid var(--primary);
+      transition: all 0.3s;
+    }
+
+    .glass-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 20px;
+      height: 20px;
+      border-bottom: 2px solid var(--primary);
+      border-right: 2px solid var(--primary);
+      transition: all 0.3s;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0, 243, 255, 0.2), inset 0 0 20px rgba(0, 243, 255, 0.1);
+      border-color: var(--primary);
+      z-index: 10;
+    }
+
+    .glass-panel:hover::before,
+    .glass-panel:hover::after {
+      width: 100%;
+      height: 100%;
+      opacity: 0.5;
+    }
+
+    /* Skill Sphere */
+    .skill-cloud {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    .skill-tag {
+      position: absolute;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      transition: transform 0.1s, color 0.3s, text-shadow 0.3s;
+      cursor: default;
+      text-shadow: 0 0 10px var(--primary);
+    }
+
+    .skill-tag:hover {
+      color: #fff;
+      text-shadow: 0 0 20px #fff, 0 0 40px var(--primary);
+      font-size: 1.8rem;
+      z-index: 1000;
+    }
+
+    /* Game Overlay */
+    .game-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .glitch-target {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: var(--accent);
+      clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+      cursor: crosshair;
+      animation: glitch 0.3s infinite;
+      box-shadow: 0 0 20px var(--accent);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: #fff;
+      font-family: 'Space Mono';
+      font-size: 0.8rem;
+    }
+
+    @keyframes glitch {
+      0% {
+        transform: translate(0);
+      }
+
+      20% {
+        transform: translate(-2px, 2px);
+      }
+
+      40% {
+        transform: translate(-2px, -2px);
+      }
+
+      60% {
+        transform: translate(2px, 2px);
+      }
+
+      80% {
+        transform: translate(2px, -2px);
+      }
+
+      100% {
+        transform: translate(0);
+      }
+    }
+
+    /* Game Badge */
+    .game-badge {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: white;
+      padding: 8px 16px;
+      font-family: 'Space Mono';
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 900;
+      animation: pulse 1s infinite;
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px var(--accent);
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .game-badge:hover {
+      transform: scale(1.2) rotate(5deg);
+      box-shadow: 0 0 50px var(--accent);
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Terminal */
+    .terminal-window {
+      background: var(--terminal-bg);
+      border: 1px solid #0f0;
+      padding: 20px;
+      font-family: 'Space Mono', monospace;
+      color: #0f0;
+      height: 350px;
+      overflow-y: auto;
+      box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .terminal-window:hover {
+      box-shadow: 0 0 50px rgba(0, 255, 0, 0.4);
+      border-color: #fff;
+    }
+
+    .terminal-input {
+      background: transparent;
+      border: none;
+      color: #0f0;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      outline: none;
+      width: 80%;
+    }
+
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* Vault */
+    .vault-grid {
+      display: grid;
+      gridTemplateColumns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      perspective: 1000px;
+    }
+
+    .vault-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .vault-card:hover {
+      transform: rotateY(180deg) scale(1.1);
+      box-shadow: 0 0 50px var(--primary);
+      z-index: 100;
+    }
+
+    .vault-front,
+    .vault-back {
+      backface-visibility: hidden;
+    }
+
+    .vault-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotateY(180deg);
+      padding: 1rem;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Rain Canvas */
+    #rain-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 800;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    #rain-canvas.active {
+      opacity: 1;
+    }
+
+    /* Loading */
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+    }
+
+    .loader-bar {
+      width: 300px;
+      height: 4px;
+      background: #333;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      animation: load 2s ease-in-out forwards;
+    }
+
+    @keyframes load {
+      to {
+        width: 100%;
+      }
+    }
+
+    /* Animations */
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .delay-100 {
+      animation-delay: 0.1s;
+    }
+
+    .delay-200 {
+      animation-delay: 0.2s;
+    }
+
+    .delay-300 {
+      animation-delay: 0.3s;
+    }
+  </style>
+
+  <!-- UMD Scripts -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+  <div id="loader" class="loading">
+    <h1 style="font-family: 'Space Mono'; color: #00f3ff; letter-spacing: 5px;">INITIALIZING SYSTEM</h1>
+    <div class="loader-bar">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+  <canvas id="rain-canvas"></canvas>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
+    const { createRoot } = ReactDOM;
+
+    // --- DATA ---
+    const resume = {
+      profile: {
+        name: "Nitin V",
+        role: "Data Intelligence Engineer",
+        tagline: "Architecting the Future of Decision Science",
+        email: "nitinv1331@gmail.com",
+        phone: "+917708902647",
+        linkedin: "https://www.linkedin.com/in/nitin--v",
+        location: "Bangalore / Coimbatore",
+        summary: "I don't just analyze data; I build the engines that understand it. With a deep foundation in Computer Science and a passion for AI, I engineer robust pipelines, automated intelligence systems, and predictive models that turn raw chaos into strategic clarity.",
+        humor: "Data Analyst by day, Gamer by night. I turn coffee into code and bugs into features."
+      },
+      stats: [
+        { label: "Coffee Consumed", value: 3428, suffix: " Cups" },
+        { label: "Lines of Code", value: 150000, suffix: "+" },
+        { label: "Snorlax Wake-ups", value: 0, suffix: " (He's lazy)" },
+        { label: "Bugs Fixed", value: 99.9, suffix: "%" }
+      ],
+      methodology: [
+        { title: "Ingest", icon: "📥", desc: "Architecting scalable pipelines to consume TBs of raw data from disparate sources." },
+        { title: "Process", icon: "⚙️", desc: "Cleaning, normalizing, and structuring data using advanced Python & SQL techniques." },
+        { title: "Analyze", icon: "🧠", desc: "Applying ML algorithms and statistical models to uncover hidden patterns." },
+        { title: "Visualize", icon: "📊", desc: "Translating complex insights into intuitive dashboards for executive decision-making." }
+      ],
+      featured: [
+        {
+          title: "Snorlax: The SQL Hunter",
+          role: "Lead Developer",
+          challenge: "Query retrieval in Snowflake was slow and lacked metadata context.",
+          solution: "Built a custom search engine with advanced filtering and metadata lineage.",
+          impact: "Reduced query discovery time by 60% for the entire data team.",
+          tech: ["Snowflake", "Python", "React", "SQL"]
+        },
+        {
+          title: "Zendesk AI Classifier",
+          role: "ML Engineer",
+          challenge: "Manual categorization of 48K+ support tickets was inefficient and error-prone.",
+          solution: "Deployed a Glean-powered classification pipeline with parallel processing.",
+          impact: "Automated 100% of tagging, enabling real-time RCA dashboards.",
+          tech: ["Glean API", "NLP", "Python", "Power BI"]
+        },
+        {
+          title: "Automated Sprint Intelligence",
+          role: "Automation Architect",
+          challenge: "Weekly reporting consumed 4+ hours of engineering time per sprint.",
+          solution: "Created a Jira-to-Confluence bridge with auto-summarization agents.",
+          impact: "Saved 200+ hours annually; commended for innovation.",
+          tech: ["Jira API", "Confluence", "LLMs"]
+        }
+      ],
+      certs: [
+        { name: "IBM Machine Learning", issuer: "IBM", date: "2023" },
+        { name: "Google Generative AI", issuer: "Google Cloud", date: "2024" },
+        { name: "Advanced SQL", issuer: "Kaggle", date: "2023" },
+        { name: "Data Engineering", issuer: "Coursera", date: "2024" }
+      ],
+      skills: [
+        "Python", "Machine Learning", "SQL", "Tableau", "Power BI", "Pandas", "Scikit-Learn", "AWS", "Jira", "Git", "React", "Three.js", "Snowflake", "ETL", "NLP", "Statistics", "Data Viz", "Automation"
+      ]
+    };
+
+    // --- RAIN EFFECT (PARTICLES) ---
+    const MatrixRain = ({ active }) => {
+      useEffect(() => {
+        const canvas = document.getElementById('rain-canvas');
+        if (active) canvas.classList.add('active');
+        else canvas.classList.remove('active');
+
+        if (!active) return;
+
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const drops = [];
+        for (let i = 0; i < 150; i++) {
+          drops.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            length: Math.random() * 20 + 10,
+            speed: Math.random() * 10 + 5
+          });
+        }
+
+        const draw = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = '#00f3ff';
+          ctx.lineWidth = 1;
+
+          for (let i = 0; i < drops.length; i++) {
+            const d = drops[i];
+
+            // Gradient fade
+            const grad = ctx.createLinearGradient(d.x, d.y, d.x, d.y + d.length);
+            grad.addColorStop(0, 'rgba(0, 243, 255, 0)');
+            grad.addColorStop(0.5, 'rgba(0, 243, 255, 0.8)');
+            grad.addColorStop(1, 'rgba(0, 243, 255, 0)');
+
+            ctx.strokeStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x, d.y + d.length);
+            ctx.stroke();
+
+            d.y += d.speed;
+
+            if (d.y > canvas.height) {
+              d.y = -d.length;
+              d.x = Math.random() * canvas.width;
+            }
+          }
+          requestAnimationFrame(draw);
+        };
+
+        const animId = requestAnimationFrame(draw);
+
+        const handleResize = () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', handleResize);
+
+        return () => { cancelAnimationFrame(animId); window.removeEventListener('resize', handleResize); };
+      }, [active]);
+      return null;
+    };
+
+    // --- NEURAL TERMINAL ---
+    const Terminal = () => {
+      const [history, setHistory] = useState([
+        "Initializing Neural Interface...",
+        "Welcome to NITIN_OS v2.0",
+        "Type 'help' for available commands."
+      ]);
+      const [input, setInput] = useState("");
+      const bottomRef = useRef(null);
+
+      useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [history]);
+
+      const handleCommand = (e) => {
+        if (e.key === 'Enter') {
+          const cmd = input.trim().toLowerCase();
+          let response = "";
+          switch (cmd) {
+            case 'help': response = "Available commands: about, skills, contact, clear, sudo"; break;
+            case 'about': response = resume.profile.summary; break;
+            case 'skills': response = resume.skills.join(", "); break;
+            case 'contact': response = `Email: ${resume.profile.email} | Phone: ${resume.profile.phone}`; break;
+            case 'clear': setHistory([]); setInput(""); return;
+            case 'sudo': response = "Access Denied. Nice try, hacker."; break;
+            case 'snorlax': response = "Zzz... (Snorlax is sleeping)"; break;
+            default: response = `Command not found: ${cmd}`;
+          }
+          setHistory([...history, `> ${input}`, response]);
+          setInput("");
+        }
+      };
+
+      return (
+        <div className="terminal-window">
+          {history.map((line, i) => <div key={i} style={{ marginBottom: '5px' }}>{line}</div>)}
+          <div style={{ display: 'flex' }}>
+            <span style={{ marginRight: '10px' }}>&gt;</span>
+            <input className="terminal-input" value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={handleCommand} autoFocus />
+          </div>
+          <div ref={bottomRef} />
+        </div>
+      );
+    };
+
+    // --- DATA LAB 2.0 (Enhanced) ---
+    const DataLab = () => {
+      const mountRef = useRef(null);
+
+      useEffect(() => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 500, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth > 1000 ? 1000 : window.innerWidth - 40, 500);
+        mountRef.current.appendChild(renderer.domElement);
+
+        // Nodes - More density
+        const geometry = new THREE.SphereGeometry(0.15, 16, 16);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00f3ff });
+        const nodes = [];
+
+        for (let i = 0; i < 60; i++) {
+          const mesh = new THREE.Mesh(geometry, material);
+          mesh.position.set((Math.random() - 0.5) * 15, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+          scene.add(mesh);
+          nodes.push({
+            mesh,
+            velocity: new THREE.Vector3((Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05, (Math.random() - 0.5) * 0.05)
+          });
+        }
+
+        // Lines - Dynamic
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0xbc13fe, transparent: true, opacity: 0.2 });
+        const lineGeometry = new THREE.BufferGeometry();
+        const lines = new THREE.LineSegments(lineGeometry, lineMaterial);
+        scene.add(lines);
+
+        camera.position.z = 12;
+
+        // Mouse Interaction
+        const mouse = new THREE.Vector3();
+        const onMouseMove = (e) => {
+          const rect = renderer.domElement.getBoundingClientRect();
+          mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          mouse.z = 0.5;
+          mouse.unproject(camera);
+        };
+        renderer.domElement.addEventListener('mousemove', onMouseMove);
+
+        const animate = () => {
+          requestAnimationFrame(animate);
+
+          const positions = [];
+
+          nodes.forEach(n => {
+            // Move
+            n.mesh.position.add(n.velocity);
+
+            // Bounce
+            if (Math.abs(n.mesh.position.x) > 8) n.velocity.x *= -1;
+            if (Math.abs(n.mesh.position.y) > 5) n.velocity.y *= -1;
+            if (Math.abs(n.mesh.position.z) > 5) n.velocity.z *= -1;
+
+            // Mouse Repel
+            const dist = n.mesh.position.distanceTo(mouse);
+            if (dist < 3) {
+              const dir = n.mesh.position.clone().sub(mouse).normalize();
+              n.mesh.position.add(dir.multiplyScalar(0.1));
+            }
+
+            // Connect lines
+            nodes.forEach(n2 => {
+              const d = n.mesh.position.distanceTo(n2.mesh.position);
+              if (d < 3) {
+                positions.push(n.mesh.position.x, n.mesh.position.y, n.mesh.position.z);
+                positions.push(n2.mesh.position.x, n2.mesh.position.y, n2.mesh.position.z);
+              }
+            });
+          });
+
+          lineGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
+          scene.rotation.y += 0.001;
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        return () => { if (mountRef.current) mountRef.current.innerHTML = ''; };
+      }, []);
+
+      return <div ref={mountRef} style={{ width: '100%', height: '500px', overflow: 'hidden', border: '1px solid var(--glass-border)', borderRadius: '16px', background: 'rgba(0,0,0,0.3)' }} />;
+    };
+
+    // 3. TROPHY VAULT
+    const TrophyVault = () => (
+      <div className="vault-grid">
+        {resume.certs.map((cert, i) => (
+          <div key={i} className="vault-card">
+            <div className="vault-front">
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🏆</div>
+              <h3 style={{ color: '#fff' }}>{cert.name}</h3>
+              <p style={{ color: '#aaa' }}>{cert.issuer}</p>
+            </div>
+            <div className="vault-back">
+              <div>
+                <h3>VERIFIED</h3>
+                <p>{cert.date}</p>
+                <p style={{ fontSize: '0.8rem' }}>ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+
+    // --- GAME COMPONENT ---
+    const CyberDefenseGame = ({ onClose }) => {
+      const [score, setScore] = useState(0);
+      const [targets, setTargets] = useState([]);
+      const [timeLeft, setTimeLeft] = useState(20);
+      const [gameOver, setGameOver] = useState(false);
+
+      useEffect(() => {
+        if (gameOver) return;
+        const spawnTimer = setInterval(() => {
+          setTargets(prev => [...prev, { id: Date.now(), x: Math.random() * (window.innerWidth - 100), y: Math.random() * (window.innerHeight - 100) }]);
+        }, 600);
+        const gameTimer = setInterval(() => {
+          setTimeLeft(prev => {
+            if (prev <= 1) { setGameOver(true); clearInterval(spawnTimer); return 0; }
+            return prev - 1;
+          });
+        }, 1000);
+        return () => { clearInterval(spawnTimer); clearInterval(gameTimer); };
+      }, [gameOver]);
+
+      const hitTarget = (id) => { setTargets(prev => prev.filter(t => t.id !== id)); setScore(s => s + 100); };
+
+      return (
+        <div className="game-overlay">
+          {!gameOver ? (
+            <>
+              <h2 style={{ color: '#fff', fontSize: '2rem', fontFamily: 'Space Mono' }}>SYSTEM UNDER ATTACK</h2>
+              <p style={{ color: 'var(--accent)', fontSize: '1.5rem', fontFamily: 'Space Mono' }}>SCORE: {score} // TIME: {timeLeft}</p>
+              <button onClick={onClose} className="btn" style={{ position: 'absolute', top: 20, right: 20 }}>ABORT</button>
+              {targets.map(t => (
+                <div key={t.id} className="glitch-target" style={{ left: t.x, top: t.y }} onMouseDown={() => hitTarget(t.id)}>BUG</div>
+              ))}
+            </>
+          ) : (
+            <div style={{ textAlign: 'center', animation: 'fadeInUp 0.5s' }}>
+              <h1 style={{ fontSize: '4rem', color: 'var(--primary)', fontFamily: 'Space Mono' }}>SYSTEM SECURED</h1>
+              <p style={{ fontSize: '2rem', color: '#fff' }}>THREATS ELIMINATED: {score / 100}</p>
+              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '2rem' }}>
+                <button onClick={() => { setGameOver(false); setScore(0); setTimeLeft(20); setTargets([]); }} className="btn">REBOOT SYSTEM</button>
+                <button onClick={onClose} className="btn" style={{ borderColor: 'var(--secondary)', color: 'var(--secondary)' }}>RETURN TO BASE</button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    // --- 3D SKILL SPHERE ---
+    const SkillSphere = () => {
+      const containerRef = useRef(null);
+      useEffect(() => {
+        const container = containerRef.current;
+        const tags = resume.skills.map((skill, i) => {
+          const el = document.createElement('div');
+          el.className = 'skill-tag';
+          el.innerText = skill;
+          container.appendChild(el);
+          const phi = Math.acos(-1 + (2 * i) / resume.skills.length);
+          const theta = Math.sqrt(resume.skills.length * Math.PI) * phi;
+          return { el, x: 250 * Math.cos(theta) * Math.sin(phi), y: 250 * Math.sin(theta) * Math.sin(phi), z: 250 * Math.cos(phi) };
+        });
+        let angleX = 0.001, angleY = 0.001;
+        const animate = () => {
+          tags.forEach(tag => {
+            const cosX = Math.cos(angleX), sinX = Math.sin(angleX), cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+            const y1 = tag.y * cosX - tag.z * sinX, z1 = tag.y * sinX + tag.z * cosX;
+            const x1 = tag.x * cosY - z1 * sinY, z2 = tag.x * sinY + z1 * cosY;
+            tag.x = x1; tag.y = y1; tag.z = z2;
+            const scale = 300 / (300 - tag.z), alpha = (tag.z + 250) / 500;
+            tag.el.style.transform = `translate3d(${tag.x}px, ${tag.y}px, ${tag.z}px) scale(${scale})`;
+            tag.el.style.opacity = alpha;
+            tag.el.style.zIndex = Math.floor(tag.z);
+          });
+          requestAnimationFrame(animate);
+        };
+        animate();
+        const onMouseMove = (e) => {
+          const rect = container.getBoundingClientRect();
+          angleY = (e.clientX - rect.left - rect.width / 2) * 0.0001;
+          angleX = (e.clientY - rect.top - rect.height / 2) * 0.0001;
+        };
+        container.addEventListener('mousemove', onMouseMove);
+        return () => container.removeEventListener('mousemove', onMouseMove);
+      }, []);
+      return <div ref={containerRef} className="skill-cloud"></div>;
+    };
+
+    // --- CUTE GUARDIAN BOT ---
+    const GuardianBot = () => {
+      const mountRef = useRef(null);
+      const isDancing = useRef(false);
+      const isExcited = useRef(false);
+      const lastMouseMove = useRef(Date.now());
+      const roamingTarget = useRef(new THREE.Vector3(0, 0, 0));
+      const roamingTimer = useRef(null);
+
+      useEffect(() => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        mountRef.current.appendChild(renderer.domElement);
+
+        // --- BOT CONSTRUCTION ---
+        const bot = new THREE.Group();
+
+        // Head (White Sphere)
+        const headGeo = new THREE.SphereGeometry(0.6, 32, 32);
+        const headMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.5 });
+        const head = new THREE.Mesh(headGeo, headMat);
+        bot.add(head);
+
+        // Face (Black Screen)
+        const faceGeo = new THREE.SphereGeometry(0.55, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.35);
+        const faceMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+        const face = new THREE.Mesh(faceGeo, faceMat);
+        face.rotation.x = -Math.PI / 2;
+        face.position.y = 0.05;
+        face.position.z = 0.12;
+        head.add(face);
+
+        // Eyes (Glowing Cyan)
+        const eyeGeo = new THREE.SphereGeometry(0.12, 16, 16);
+        const eyeMat = new THREE.MeshBasicMaterial({ color: 0x00f3ff });
+        const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+        const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+        leftEye.position.set(-0.2, 0.1, 0.45);
+        rightEye.position.set(0.2, 0.1, 0.45);
+        head.add(leftEye);
+        head.add(rightEye);
+
+        // Body (Small floating sphere)
+        const bodyGeo = new THREE.SphereGeometry(0.3, 32, 32);
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x333333 });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        body.position.y = -0.8;
+        bot.add(body);
+
+        // Hands (Floating)
+        const handGeo = new THREE.SphereGeometry(0.15, 16, 16);
+        const leftHand = new THREE.Mesh(handGeo, headMat);
+        const rightHand = new THREE.Mesh(handGeo, headMat);
+        leftHand.position.set(-0.6, -0.5, 0);
+        rightHand.position.set(0.6, -0.5, 0);
+        bot.add(leftHand);
+        bot.add(rightHand);
+
+        scene.add(bot);
+
+        // Lights
+        const light = new THREE.PointLight(0xffffff, 1, 10);
+        light.position.set(2, 2, 5);
+        scene.add(light);
+        const ambient = new THREE.AmbientLight(0x404040);
+        scene.add(ambient);
+
+        camera.position.z = 10;
+
+        // --- INTERACTION LOGIC ---
+        const mouse = new THREE.Vector2();
+        const targetPos = new THREE.Vector3();
+
+        const onMouseMove = (e) => {
+          lastMouseMove.current = Date.now();
+          if (isDancing.current) return;
+
+          mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+          mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+          const vector = new THREE.Vector3(mouse.x, mouse.y, 0.5);
+          vector.unproject(camera);
+          const dir = vector.sub(camera.position).normalize();
+          const distance = -camera.position.z / dir.z;
+          targetPos.copy(camera.position.clone().add(dir.multiplyScalar(distance)));
+
+          // Check for hover over clickable elements
+          const element = document.elementFromPoint(e.clientX, e.clientY);
+          if (element && (element.tagName === 'A' || element.tagName === 'BUTTON' || element.classList.contains('vault-card'))) {
+            isExcited.current = true;
+          } else {
+            isExcited.current = false;
+          }
+        };
+        window.addEventListener('mousemove', onMouseMove);
+
+        // SCROLL LISTENER (Wake up bot)
+        const onScroll = () => {
+          lastMouseMove.current = Date.now();
+        };
+        window.addEventListener('scroll', onScroll);
+
+        const onClick = () => {
+          isDancing.current = true;
+          // DANCE IN PLACE: Do NOT update targetPos
+          setTimeout(() => {
+            isDancing.current = false;
+          }, 2000);
+        };
+        window.addEventListener('click', onClick);
+
+        let frame = 0;
+        const animate = () => {
+          requestAnimationFrame(animate);
+          frame += 0.05;
+
+          // Idle / Roaming Logic
+          const timeSinceMove = Date.now() - lastMouseMove.current;
+          const isRoaming = timeSinceMove > 2000 && !isDancing.current;
+
+          if (isRoaming) {
+            // Pick new random target every 3 seconds
+            if (!roamingTimer.current || Date.now() - roamingTimer.current > 3000) {
+              roamingTimer.current = Date.now();
+              const rx = (Math.random() - 0.5) * 2.5; // Wider range
+              const ry = (Math.random() - 0.5) * 2.5; // Taller range
+              const vector = new THREE.Vector3(rx, ry, 0.5);
+              vector.unproject(camera);
+              const dir = vector.sub(camera.position).normalize();
+              const distance = -camera.position.z / dir.z;
+              roamingTarget.current.copy(camera.position.clone().add(dir.multiplyScalar(distance)));
+            }
+            // Lerp to roaming target
+            bot.position.lerp(roamingTarget.current, 0.02);
+            bot.lookAt(roamingTarget.current.x, roamingTarget.current.y, 20);
+
+            // Gentle float
+            bot.rotation.z = Math.sin(frame * 0.5) * 0.1;
+            eyeMat.color.setHex(0x00ff00); // Green when roaming
+          } else if (!isDancing.current) {
+            // Follow Mouse
+            bot.position.lerp(targetPos, 0.1);
+          }
+
+          if (isDancing.current) {
+            // DANCE MODE (IN PLACE)
+            bot.rotation.z = Math.sin(frame * 8) * 0.5;
+            bot.rotation.y += 0.2; // Fast spin
+            bot.rotation.x = Math.sin(frame * 5) * 0.5; // Backflip ish
+            bot.position.y += Math.sin(frame * 15) * 0.03; // Fast bounce
+
+            leftHand.position.y = -0.5 + Math.sin(frame * 10) * 0.5; // Hands up
+            rightHand.position.y = -0.5 + Math.cos(frame * 10) * 0.5;
+
+            eyeMat.color.setHex(0xff69b4); // HOT PINK
+          } else if (isExcited.current) {
+            // EXCITED MODE
+            bot.lookAt(targetPos.x, targetPos.y, 20);
+            bot.rotation.z = Math.sin(frame * 10) * 0.1; // Wiggle
+            bot.scale.setScalar(1.2); // Big
+            eyeMat.color.setHex(0xffff00); // Excited Yellow
+          } else if (!isRoaming) {
+            // NORMAL FOLLOW MODE
+            bot.lookAt(targetPos.x, targetPos.y, 20);
+            bot.rotation.z = 0;
+            bot.rotation.x = 0;
+            bot.scale.setScalar(1);
+            eyeMat.color.setHex(0x00f3ff); // Normal Cyan
+
+            // Floating animation
+            head.position.y = Math.sin(frame) * 0.05;
+            leftHand.position.y = -0.5 + Math.sin(frame + 1) * 0.1;
+            rightHand.position.y = -0.5 + Math.sin(frame + 2) * 0.1;
+          }
+
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        const handleResize = () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); };
+        window.addEventListener('resize', handleResize);
+
+        return () => {
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('resize', handleResize);
+          window.removeEventListener('click', onClick);
+          window.removeEventListener('scroll', onScroll);
+          if (mountRef.current) mountRef.current.innerHTML = '';
+        };
+      }, []);
+      return <div ref={mountRef} style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1500 }} />;
+    };
+
+    // --- MAIN APP ---
+    const Navbar = ({ toggleRain }) => (
+      <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', padding: '2rem', display: 'flex', justifyContent: 'space-between', zIndex: 100, mixBlendMode: 'difference' }}>
+        <div style={{ fontFamily: 'Space Mono', fontWeight: 'bold', fontSize: '1.2rem' }}>NITIN_V_v8.0</div>
+        <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
+          <a href="#work" style={{ color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.9rem' }}>WORK</a>
+          <a href="#lab" style={{ color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.9rem' }}>LAB</a>
+          <button onClick={toggleRain} className="btn" style={{ padding: '5px 15px', fontSize: '0.8rem' }}>INITIATE RAIN</button>
+        </div>
+      </nav>
+    );
+
+    const Hero = () => (
+      <section style={{ height: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', position: 'relative' }}>
+        <h1 className="section-title fade-in-up" style={{ fontSize: '5vw', marginBottom: '1rem' }}>
+          DATA INTELLIGENCE<br /><span style={{ color: 'var(--primary)' }}>ENGINEER</span>
+        </h1>
+        <p className="fade-in-up delay-100" style={{ fontSize: '1.2rem', maxWidth: '800px', lineHeight: '1.6', color: '#aaa' }}>
+          {resume.profile.tagline}
+        </p>
+        <div className="fade-in-up delay-200" style={{ marginTop: '3rem' }}>
+          <a href="#work" className="btn">Initiate Sequence</a>
+        </div>
+      </section>
+    );
+
+    const VitalStats = () => (
+      <section id="stats" style={{ padding: '80px 0', background: 'rgba(255,255,255,0.02)' }}>
+        <div className="container">
+          <h2 className="section-title">Vital Statistics</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
+            {resume.stats.map((stat, i) => (
+              <div key={i} className="glass-panel" style={{ textAlign: 'center', padding: '2rem' }}>
+                <h3 style={{ fontSize: '2.5rem', color: 'var(--primary)', margin: '0 0 0.5rem 0', fontFamily: 'Space Mono' }}>{stat.value}{stat.suffix}</h3>
+                <p style={{ color: '#aaa', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.9rem' }}>{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const Methodology = () => (
+      <section id="method" style={{ padding: '80px 0' }}>
+        <div className="container">
+          <h2 className="section-title">The Methodology</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
+            {resume.methodology.map((step, i) => (
+              <div key={i} className="glass-panel" style={{ textAlign: 'center' }}>
+                <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>{step.icon}</div>
+                <h3 style={{ color: 'var(--primary)', marginBottom: '1rem', fontFamily: 'Space Mono', fontSize: '1.2rem' }}>{step.title}</h3>
+                <p style={{ color: '#ccc', lineHeight: '1.6', fontSize: '0.9rem' }}>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const Work = () => (
+      <section id="work" style={{ padding: '80px 0' }}>
+        <div className="container">
+          <h2 className="section-title">Featured Intelligence</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+            {resume.featured.map((project, i) => (
+              <div key={i} className="glass-panel" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'center' }}>
+                <div>
+                  <div style={{ fontFamily: 'Space Mono', color: 'var(--secondary)', marginBottom: '0.5rem', fontSize: '0.9rem' }}>PROJECT 0{i + 1} // {project.role}</div>
+                  <h3 style={{ fontSize: '2rem', margin: '0 0 1rem 0', color: '#fff' }}>{project.title}</h3>
+                  <p style={{ color: '#aaa', marginBottom: '1.5rem', fontSize: '0.95rem' }}>{project.solution}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {project.tech.map((t, k) => <span key={k} style={{ padding: '5px 10px', border: '1px solid #333', borderRadius: '4px', fontSize: '0.75rem', color: '#888' }}>{t}</span>)}
+                  </div>
+                </div>
+                <div style={{ height: '250px', background: 'rgba(0,0,0,0.5)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px dashed #333' }}>
+                  <div style={{ textAlign: 'center', opacity: 0.5 }}>
+                    <div style={{ fontSize: '2.5rem' }}>📁</div>
+                    <div style={{ fontSize: '0.9rem' }}>CONFIDENTIAL</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+
+    const LabSection = () => (
+      <section id="lab" style={{ padding: '80px 0' }}>
+        <div className="container">
+          <h2 className="section-title">The Data Lab</h2>
+          <p style={{ textAlign: 'center', marginBottom: '2rem', color: '#aaa', fontSize: '0.9rem' }}>Real-time Neural Network Visualization</p>
+          <DataLab />
+        </div>
+      </section>
+    );
+
+    const TerminalSection = () => (
+      <section id="terminal" style={{ padding: '80px 0' }}>
+        <div className="container" style={{ maxWidth: '800px' }}>
+          <h2 className="section-title">Neural Terminal</h2>
+          <p style={{ textAlign: 'center', marginBottom: '2rem', color: '#aaa', fontSize: '0.9rem' }}>Direct Link to System Core. Try 'help'.</p>
+          <Terminal />
+        </div>
+      </section>
+    );
+
+    const VaultSection = () => (
+      <section style={{ padding: '80px 0' }}>
+        <div className="container">
+          <h2 className="section-title">Trophy Vault</h2>
+          <TrophyVault />
+        </div>
+      </section>
+    );
+
+    const Contact = () => (
+      <section id="contact" style={{ padding: '80px 0', textAlign: 'center' }}>
+        <div className="container">
+          <div className="glass-panel" style={{ maxWidth: '600px', margin: '0 auto' }}>
+            <h2 className="section-title" style={{ fontSize: '2.5rem', marginBottom: '2rem' }}>Ready to Deploy?</h2>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem' }}>
+              <a href={`mailto:${resume.profile.email}`} className="btn">Email Me</a>
+              <a href={resume.profile.linkedin} target="_blank" className="btn" style={{ borderColor: 'var(--secondary)', color: 'var(--secondary)' }}>LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const App = () => {
+      const [gameActive, setGameActive] = useState(false);
+      const [rainActive, setRainActive] = useState(false);
+
+      return (
+        <React.Fragment>
+          <MatrixRain active={rainActive} />
+          <GuardianBot />
+          <Navbar toggleRain={() => setRainActive(!rainActive)} />
+          <Hero />
+          <VitalStats />
+          <Methodology />
+          <Work />
+          <LabSection />
+          <VaultSection />
+          <TerminalSection />
+          <section style={{ padding: '80px 0' }}><div className="container"><h2 className="section-title">Technical Arsenal</h2><SkillSphere /></div></section>
+          <Contact />
+          <div className="game-badge" onClick={() => setGameActive(true)}>⚠️ SYSTEM VULNERABLE</div>
+          {gameActive && <CyberDefenseGame onClose={() => setGameActive(false)} />}
+          <footer style={{ textAlign: 'center', padding: '2rem', borderTop: '1px solid #111', color: '#444', fontFamily: 'Space Mono', fontSize: '0.8rem' }}>SYSTEM STATUS: ONLINE // © {new Date().getFullYear()} NITIN V</footer>
+        </React.Fragment>
+      );
+    };
+
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+    setTimeout(() => document.getElementById('loader').style.opacity = '0', 1500);
+    setTimeout(() => document.getElementById('loader').style.display = 'none', 2000);
+  </script>
+</body>
+
+</html>
